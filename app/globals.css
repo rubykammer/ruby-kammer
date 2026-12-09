@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens ---------- */
+@theme {
+  --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: #0f172a; /* page background */
+  --color-bg-light: #1e293b; /* top of the background gradient, dark cards */
+  --color-ink: #e2e8f0; /* headings and body text */
+  --color-ink-soft: #94a3b8; /* secondary text */
+  --color-ink-muted: #8391a7; /* muted text (AA on the background) */
+  --color-primary: #818cf8; /* buttons, links, key actions */
+  --color-primary-hover: #a5b4fc;
+  --color-secondary: #34d399; /* supporting elements, borders */
+  --color-accent: #f472b6; /* highlights, badges, callouts: use sparingly */
+  --color-surface: #f1f5f9; /* light surfaces, browser mock-ups */
+  --color-surface-ink: #0f172a; /* text on light surfaces */
+
+  --radius-card: 14px;
+  --shadow-soft: 0 10px 30px -12px rgb(0 0 0 / 0.5), 0 2px 6px -2px rgb(0 0 0 / 0.3);
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+  /* leave room for the sticky nav when jumping to an anchor */
+  scroll-padding-top: 5rem;
+  background-color: var(--color-bg);
+}
+
+body {
+  min-height: 100vh;
+  color: var(--color-ink);
+  background-color: var(--color-bg);
+  background-image: radial-gradient(
+    ellipse 120% 80% at 70% 0%,
+    var(--color-bg-light) 0%,
+    var(--color-bg) 60%
+  );
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: var(--color-surface-ink);
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Headings: Lato 900, tight tracking */
+h1,
+h2,
+h3 {
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Fade-in on scroll (see components/RevealOnScroll.tsx) ---------- */
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.7s ease-out,
+    transform 0.7s ease-out;
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal-pending.is-visible {
+  opacity: 1;
+  transform: none;
+}
