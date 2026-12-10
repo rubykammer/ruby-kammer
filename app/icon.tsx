@@ -1,10 +1,10 @@
 import { ImageResponse } from "next/og";
-import { latoFonts } from "@/lib/og-fonts";
+import { ogFonts } from "@/lib/og-fonts";
 
 export const size = { width: 64, height: 64 };
 export const contentType = "image/png";
 
-// "RK" favicon, generated at build time.
+// "st" (second take) favicon on rust, generated at build time.
 export default async function Icon() {
   return new ImageResponse(
     (
@@ -15,19 +15,19 @@ export default async function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          borderRadius: 14,
-          backgroundColor: "#0F172A",
-          border: "3px solid #818CF8",
-          color: "#E2E8F0",
-          fontFamily: "Lato",
-          fontWeight: 900,
-          fontSize: 30,
-          letterSpacing: "-0.04em",
+          borderRadius: 16,
+          backgroundColor: "#9E5446",
+          color: "#FFFFFF",
+          fontFamily: "Unbounded",
+          fontWeight: 700,
+          fontSize: 34,
+          letterSpacing: "-0.08em",
+          paddingBottom: 4,
         }}
       >
-        RK
+        st
       </div>
     ),
-    { ...size, fonts: await latoFonts() }
+    { ...size, fonts: await ogFonts() }
   );
 }

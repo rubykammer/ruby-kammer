@@ -5,8 +5,8 @@ import Button from "@/components/ui/Button";
 
 const links = [
   { href: "#work", label: "Work" },
-  { href: "#how-i-work", label: "How I work" },
-  { href: "#skills", label: "Skills" },
+  { href: "#services", label: "Services" },
+  { href: "#process", label: "Process" },
   { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },
 ];
@@ -43,16 +43,23 @@ export default function Nav() {
     <header
       className={`sticky top-0 z-50 transition-colors duration-300 ${
         solid
-          ? "border-b border-white/[0.06] bg-bg/85 backdrop-blur-md"
-          : "border-b border-transparent"
+          ? "border-b border-hairline bg-bg/85 backdrop-blur-md"
+          : "border-b border-hairline"
       }`}
     >
       <nav
         aria-label="Main"
         className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8"
       >
-        <a href="#top" className="text-lg font-black tracking-tight text-ink">
-          Ruby Kammer
+        {/* Small version of the hero wordmark */}
+        <a
+          href="#top"
+          className="flex items-center gap-1.5 whitespace-nowrap font-display text-base font-bold lowercase tracking-[-0.05em] text-ink sm:text-xl"
+        >
+          second take
+          <span className="hidden rounded-full border-[1.5px] border-current px-1.5 py-px text-[0.6rem] font-semibold leading-none tracking-normal sm:inline-block">
+            studio
+          </span>
         </a>
 
         {/* Desktop links */}
@@ -71,7 +78,7 @@ export default function Nav() {
 
         <div className="flex items-center gap-2">
           <Button href="#contact" size="sm">
-            Get in touch
+            Start a project
           </Button>
 
           {/* Mobile menu toggle */}
@@ -98,7 +105,7 @@ export default function Nav() {
       <div
         id="mobile-menu"
         hidden={!open}
-        className="border-t border-white/[0.06] px-5 pb-6 pt-2 md:hidden"
+        className="border-t border-hairline px-5 pb-6 pt-2 md:hidden"
       >
         <ul className="flex flex-col">
           {links.map((l) => (
@@ -106,7 +113,7 @@ export default function Nav() {
               <a
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="block py-3 text-lg font-bold text-ink hover:text-primary"
+                className="block py-3 font-display text-xl text-ink hover:text-primary"
               >
                 {l.label}
               </a>

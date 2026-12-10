@@ -5,11 +5,12 @@ export type Project = {
   slug: string; // matches the screenshot in /public/work/<slug>.png
   name: string;
   url: string;
-  status?: "wip"; // shows a "Work in progress" badge
+  badge?: string; // small label over the screenshot, e.g. "Redesign in progress"
   summary: string;
   built: string;
   role: string;
   tags: string[];
+  note?: string; // small line under the card text, e.g. where it was built
   /** Optional "How it works" panel: [label, description] pairs. */
   howItWorks?: [string, string][];
 };
@@ -20,11 +21,12 @@ export const projects: Project[] = [
     name: "The Menstrual Group",
     url: "https://the-menstrual-group.vercel.app/",
     summary:
-      "A health education platform about menstrual cycles, for people who have periods and the partners, dads and friends who want to support them.",
+      "A full-stack health education platform I designed and built: interactive cycle diagram, members' forum, shop and paid Pro tier, plus two AI features.",
     built:
-      "A full-stack web app with an interactive four-phase cycle diagram, blog, glossary, quiz, myths section with NHS sources, a members' forum, a shop and a paid Pro tier, plus two AI features.",
-    role: "Concept, design and full build. Final project for SheCodes AI Pro.",
-    tags: ["Claude Code", "Next.js", "Gemini API", "Stripe", "Supabase", "Vercel"],
+      "An interactive four-phase cycle diagram, blog, glossary, quiz and myths section with NHS sources, a members' forum, a shop and a paid Pro subscription, plus an AI chat assistant and message helper.",
+    role: "Concept, UX/UI design and full build.",
+    tags: ["Gemini", "Stripe", "Supabase", "Google sign-in", "Next.js", "Vercel"],
+    note: "Built during SheCodes AI Pro, 2026",
     howItWorks: [
       [
         "AI",
@@ -52,13 +54,13 @@ export const projects: Project[] = [
     slug: "simply-islands",
     name: "Simply Islands",
     url: "https://simply-islands.vercel.app/",
-    status: "wip",
+    badge: "Redesign in progress",
     summary:
-      "A redesign of a luxury villa rental website covering the Caribbean, Greece and Mallorca, built to bring in more direct bookings.",
+      "A redesign of a luxury villa rental website covering the Caribbean, Greece and Mallorca, designed to bring in more direct bookings.",
     built:
-      "Villa search by island, dates and guests; destination pages; featured stays; guest testimonials; “The Island Briefing” blog and newsletter sign-up.",
-    role: "I’ve run Simply Islands’ social media and website content since 2021. This is my rebuild of their site with Claude Code.",
-    tags: ["Claude Code", "Next.js", "Vercel", "CRO"],
+      "Villa search by island, dates and guests; a destination page for every island; and a direct-booking journey that takes guests from first search to enquiry without a third-party booking site.",
+    role: "UX/UI redesign and build with Claude Code.",
+    tags: ["UX/UI design", "Claude Code", "Next.js", "Vercel"],
   },
   {
     slug: "alex-genzini",
@@ -76,10 +78,10 @@ export const projects: Project[] = [
     name: "Navia – Electric boats",
     url: "https://www.naviayachts.com/",
     summary:
-      "Brand identity, website and social media for an Italian electric-boat startup.",
+      "Brand identity and website for an Italian electric-boat startup.",
     built:
-      "The full visual identity (logo, colours, materials), the bilingual Squarespace website with product, audience, leasing and fleet-platform pages, and a weekly AI-assisted social content system.",
-    role: "Freelance brand, web & social partner since 2025.",
-    tags: ["Branding", "Squarespace", "Social media", "Claude"],
+      "The full visual identity (logo, colours, materials) and the bilingual Squarespace website, with product, audience, leasing and fleet-platform pages.",
+    role: "Freelance brand and web designer since 2025.",
+    tags: ["Branding", "Web design", "Squarespace", "Bilingual IT/EN"],
   },
 ];

@@ -1,7 +1,8 @@
 import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import Work from "@/components/Work";
-import HowIWork from "@/components/HowIWork";
+import Services from "@/components/Services";
+import Process from "@/components/Process";
 import Skills from "@/components/Skills";
 import About from "@/components/About";
 import Contact, { Footer } from "@/components/Contact";
@@ -21,7 +22,8 @@ export default function Home() {
       <main id="main">
         <Hero />
         <Work />
-        <HowIWork />
+        <Services />
+        <Process />
         <Skills />
         <About />
         <Contact />

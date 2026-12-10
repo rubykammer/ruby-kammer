@@ -2,6 +2,9 @@ import BrowserFrame from "@/components/ui/BrowserFrame";
 import Tag from "@/components/ui/Tag";
 import type { Project } from "@/content/projects";
 
+const pill =
+  "inline-flex items-center gap-2 rounded-full border border-ink/35 px-4 py-2 text-sm font-bold text-ink transition-colors hover:border-primary hover:text-primary";
+
 export default function ProjectCard({
   project,
   revealDelay = 0,
@@ -9,49 +12,59 @@ export default function ProjectCard({
   project: Project;
   revealDelay?: number;
 }) {
-  const { slug, name, url, status, summary, built, role, tags, howItWorks } = project;
+  const { slug, name, url, badge, summary, built, role, tags, note, howItWorks } = project;
 
   return (
     <article
       data-reveal
       style={{ "--reveal-delay": `${revealDelay}ms` } as React.CSSProperties}
-      className="flex h-full flex-col rounded-card border border-white/[0.07] bg-bg-light/50 p-4 shadow-soft sm:p-5">
+      // Hairline grid: line under every project, and a vertical line between the two columns.
+      className="flex h-full flex-col border-b border-hairline py-10 md:py-12 md:odd:border-r md:odd:pr-10 md:even:pl-10 lg:odd:pr-12 lg:even:pl-12"
+    >
       <BrowserFrame
         src={`/work/${slug}.png`}
         alt={`Homepage of ${name}`}
         url={url}
         badge={
-          status === "wip" && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-bg/90 px-3 py-1.5 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-accent shadow-soft ring-1 ring-accent/40 backdrop-blur">
+          badge && (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-bg/90 px-3 py-1.5 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-accent ring-1 ring-accent/40 backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-              Work in progress
+              {badge}
             </span>
           )
         }
       />
 
-      <div className="flex flex-1 flex-col px-1 pt-6 sm:px-2">
-        <h3 className="text-2xl sm:text-[1.7rem]">{name}</h3>
-        <p className="mt-3 text-ink-soft">{summary}</p>
+      <div className="flex flex-1 flex-col pt-8">
+        <h3 className="text-2xl sm:text-[1.9rem]">{name}</h3>
+        <p className="mt-4 text-ink-soft">{summary}</p>
 
-        <dl className="mt-5 space-y-4 text-[0.95rem]">
+        <dl className="mt-6 space-y-4 text-[0.95rem]">
           <div>
-            <dt className="text-xs font-bold uppercase tracking-[0.14em] text-ink-muted">What I built</dt>
+            <dt className="text-xs font-bold uppercase tracking-[0.16em] text-secondary">What I built</dt>
             <dd className="mt-1 text-ink">{built}</dd>
           </div>
           <div>
-            <dt className="text-xs font-bold uppercase tracking-[0.14em] text-ink-muted">My role</dt>
+            <dt className="text-xs font-bold uppercase tracking-[0.16em] text-secondary">My role</dt>
             <dd className="mt-1 text-ink">{role}</dd>
           </div>
         </dl>
 
+        <ul className="mt-6 flex flex-wrap gap-2" aria-label="Built with">
+          {tags.map((t) => (
+            <Tag key={t}>{t}</Tag>
+          ))}
+        </ul>
+
+        {note && <p className="mt-4 text-sm text-ink-muted">{note}</p>}
+
         {howItWorks && (
-          <details className="group mt-5 rounded-xl border border-white/10 bg-bg/40">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm font-bold text-ink hover:text-primary [&::-webkit-details-marker]:hidden">
+          <details className="group mt-6">
+            <summary className={`${pill} w-fit cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
               How it works
               <svg
-                width="16"
-                height="16"
+                width="15"
+                height="15"
                 viewBox="0 0 24 24"
                 fill="none"
                 aria-hidden="true"
@@ -60,10 +73,10 @@ export default function ProjectCard({
                 <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </summary>
-            <dl className="space-y-3 border-t border-white/10 px-4 py-4 text-sm">
+            <dl className="mt-4 divide-y divide-hairline border-y border-hairline text-sm">
               {howItWorks.map(([label, text]) => (
-                <div key={label} className="grid gap-1 sm:grid-cols-[5.5rem_1fr] sm:gap-3">
-                  <dt className="font-bold text-secondary">{label}</dt>
+                <div key={label} className="grid gap-1 py-3 sm:grid-cols-[6rem_1fr] sm:gap-4">
+                  <dt className="font-display text-sm font-medium leading-tight text-ink">{label}</dt>
                   <dd className="text-ink-soft">{text}</dd>
                 </div>
               ))}
@@ -71,24 +84,15 @@ export default function ProjectCard({
           </details>
         )}
 
-        <ul className="mt-6 flex flex-wrap gap-2" aria-label="Tools">
-          {tags.map((t) => (
-            <Tag key={t}>{t}</Tag>
-          ))}
-        </ul>
-
-        <a
-          href={url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-auto inline-flex w-fit items-center gap-1.5 pt-6 font-bold text-primary hover:text-primary-hover"
-        >
-          Visit site
-          <span className="sr-only">: {name} (opens in a new tab)</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M7 17L17 7M9 7h8v8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </a>
+        <div className="mt-auto pt-8">
+          <a href={url} target="_blank" rel="noopener noreferrer" className={pill}>
+            Visit site
+            <span className="sr-only">: {name} (opens in a new tab)</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M7 17L17 7M9 7h8v8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </a>
+        </div>
       </div>
     </article>
   );

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Lato } from "next/font/google";
-import { siteDescription, siteTitle, siteUrl } from "@/lib/site";
+import { Lato, Unbounded } from "next/font/google";
+import { founder, siteDescription, siteTitle, siteUrl, studioName } from "@/lib/site";
 import "./globals.css";
 
 const lato = Lato({
@@ -10,16 +10,24 @@ const lato = Lato({
   variable: "--font-lato",
 });
 
+// Wide, modern display face for the wordmark and headings (variable font).
+const unbounded = Unbounded({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-unbounded",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: siteTitle,
   description: siteDescription,
-  authors: [{ name: "Ruby Kammer" }],
+  applicationName: studioName,
+  authors: [{ name: founder }],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     url: "/",
-    siteName: "Ruby Kammer",
+    siteName: studioName,
     title: siteTitle,
     description: siteDescription,
     locale: "en_GB",
@@ -37,7 +45,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={lato.variable}>
+    <html lang="en" className={`${lato.variable} ${unbounded.variable}`}>
       <body className="font-sans">{children}</body>
     </html>
   );

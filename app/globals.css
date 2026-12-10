@@ -3,24 +3,34 @@
 /* ---------- Design tokens ---------- */
 @theme {
   --font-sans: var(--font-lato), ui-sans-serif, system-ui, sans-serif;
+  /* Wide modern display face: wordmark, headings and numerals */
+  --font-display: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
 
   --color-bg: #0f172a; /* page background */
   --color-bg-light: #1e293b; /* top of the background gradient, dark cards */
   --color-ink: #e2e8f0; /* headings and body text */
   --color-ink-soft: #94a3b8; /* secondary text */
   --color-ink-muted: #8391a7; /* muted text (AA on the background) */
-  --color-primary: #818cf8; /* buttons, links, key actions */
-  --color-primary-hover: #a5b4fc;
-  --color-secondary: #34d399; /* supporting elements, borders */
-  --color-accent: #f472b6; /* highlights, badges, callouts: use sparingly */
+  /* Brand colours: rust, navy, white and the iridescent tones of the glass ribbon */
+  --color-primary: #c4b5fd; /* lavender: buttons, links, key actions (navy text on it: 11:1) */
+  --color-primary-hover: #ddd6fe;
+  --color-secondary: #93c5fd; /* sky blue: small labels, ticks, tags, borders */
+  --color-accent: #f9a8d4; /* pink: badges and callouts, use sparingly */
   --color-surface: #f1f5f9; /* light surfaces, browser mock-ups */
   --color-surface-ink: #0f172a; /* text on light surfaces */
+  --color-hairline: rgb(226 232 240 / 0.12); /* thin dividing rules */
+  --color-rust: #9e5446; /* warm brand cards (white text on it: 5.4:1) */
 
-  --radius-card: 14px;
+  --radius-card: 1.25rem; /* soft, modern corners */
   --shadow-soft: 0 10px 30px -12px rgb(0 0 0 / 0.5), 0 2px 6px -2px rgb(0 0 0 / 0.3);
 }
 
 /* ---------- Base ---------- */
+:root {
+  /* the glass ribbon's colours, for iridescent text */
+  --iridescent: linear-gradient(100deg, #f0abfc 0%, #c4b5fd 30%, #93c5fd 55%, #f9a8d4 78%, #fde68a 100%);
+}
+
 html {
   scroll-behavior: smooth;
   /* leave room for the sticky nav when jumping to an anchor */
@@ -54,14 +64,27 @@ body {
   border-radius: 6px;
 }
 
-/* Headings: Lato 900, tight tracking */
-h1,
-h2,
-h3 {
-  font-weight: 900;
-  letter-spacing: -0.025em;
-  line-height: 1.08;
-  text-wrap: balance;
+/* Headings: wide display face. Emphasis (<em>) shows as iridescent text, not italics.
+   In the base layer so utility classes can override them. */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  h1 em,
+  h2 em,
+  h3 em {
+    font-style: normal;
+    background-image: var(--iridescent);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
 }
 
 /* Respect reduced-motion preferences */
@@ -90,4 +113,13 @@ h3 {
 .reveal-pending.is-visible {
   opacity: 1;
   transform: none;
+}
+
+
+/* Iridescent text, matching the glass ribbon (all stops are light: AA on the dark background) */
+.iri-text {
+  background-image: var(--iridescent);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

@@ -11,7 +11,7 @@ const variants = {
   primary:
     "bg-primary text-bg hover:bg-primary-hover shadow-soft",
   secondary:
-    "border border-white/15 text-ink hover:border-primary hover:text-primary",
+    "border border-ink/35 text-ink hover:border-primary hover:text-primary",
 };
 
 const sizes = {
