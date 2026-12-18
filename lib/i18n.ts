@@ -12,7 +12,17 @@ export const hasLocale = (value: string): value is Locale => (locales as readonl
 
 export const getDictionary = (locale: Locale): Dictionary => dictionaries[locale];
 
-/** The page address for a language: "/" for English, "/it" for Italian. */
+/** The home page address for a language: "/" for English, "/it" for Italian. */
 export const localePath = (locale: Locale) => (locale === defaultLocale ? "/" : `/${locale}`);
+
+/**
+ * The address of a page in a language. `path` is the page's path without the language,
+ * e.g. "" (home), "/services" or "/work/navia": English has no prefix, Italian gets "/it".
+ */
+export const pageHref = (locale: Locale, path = "") =>
+  locale === defaultLocale ? path || "/" : `/${locale}${path}`;
+
+/** The pages besides home, shared by the nav, footer, sitemap and next.config rewrites. */
+export const pages = ["/work", "/services", "/about", "/contact"] as const;
 
 export const otherLocale = (locale: Locale): Locale => (locale === "en" ? "it" : "en");

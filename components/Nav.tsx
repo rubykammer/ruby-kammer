@@ -3,25 +3,36 @@
 import { useEffect, useRef, useState } from "react";
 import Button from "@/components/ui/Button";
 import type { Dictionary } from "@/content/i18n/en";
-import { localePath, otherLocale, type Locale } from "@/lib/i18n";
+import { otherLocale, type Locale } from "@/lib/i18n";
 
 type NavText = Pick<Dictionary, "nav" | "a11y">;
+export type NavLink = { href: string; label: string; current?: boolean };
 
 /**
  * EN / IT switch. The current language is plain text; the other is a link to the same
- * section of the page in that language (the #section is carried over when clicked).
+ * page and section in that language (the #section is carried over when clicked).
  */
-function LanguageSwitch({ lang, t, className = "" }: { lang: Locale; t: NavText; className?: string }) {
+function LanguageSwitch({
+  lang,
+  t,
+  alternateHref,
+  className = "",
+}: {
+  lang: Locale;
+  t: NavText;
+  alternateHref: string;
+  className?: string;
+}) {
   const other = otherLocale(lang);
   const item = "px-2 py-1 text-xs font-bold uppercase tracking-[0.12em]";
   const current = <span className={`${item} text-ink`} aria-current="true">{lang}</span>;
   const link = (
     <a
-      href={localePath(other)}
+      href={alternateHref}
       hrefLang={other}
       lang={other}
       onClick={(e) => {
-        e.currentTarget.href = localePath(other) + window.location.hash;
+        e.currentTarget.href = alternateHref + window.location.hash;
       }}
       className={`${item} rounded text-ink-muted transition-colors hover:text-primary`}
     >
@@ -39,14 +50,21 @@ function LanguageSwitch({ lang, t, className = "" }: { lang: Locale; t: NavText;
   );
 }
 
-export default function Nav({ lang, t }: { lang: Locale; t: NavText }) {
-  const links = [
-    { href: "#work", label: t.nav.links.work },
-    { href: "#services", label: t.nav.links.services },
-    { href: "#process", label: t.nav.links.process },
-    { href: "#about", label: t.nav.links.about },
-    { href: "#contact", label: t.nav.links.contact },
-  ];
+export default function Nav({
+  lang,
+  t,
+  links,
+  homeHref,
+  contactHref,
+  alternateHref,
+}: {
+  lang: Locale;
+  t: NavText;
+  links: NavLink[];
+  homeHref: string;
+  contactHref: string;
+  alternateHref: string; // this page in the other language
+}) {
 
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -95,7 +113,7 @@ export default function Nav({ lang, t }: { lang: Locale; t: NavText }) {
       >
         {/* Small version of the hero wordmark */}
         <a
-          href="#top"
+          href={homeHref}
           className="flex items-center gap-1.5 whitespace-nowrap font-display text-base font-bold lowercase tracking-[-0.05em] text-ink sm:text-xl"
         >
           second take
@@ -110,7 +128,8 @@ export default function Nav({ lang, t }: { lang: Locale; t: NavText }) {
             <li key={l.href}>
               <a
                 href={l.href}
-                className="whitespace-nowrap text-sm font-bold text-ink-soft transition-colors hover:text-primary"
+                aria-current={l.current ? "page" : undefined}
+                className="whitespace-nowrap text-sm font-bold text-ink-soft transition-colors hover:text-primary aria-[current=page]:text-primary"
               >
                 {l.label}
               </a>
@@ -119,8 +138,8 @@ export default function Nav({ lang, t }: { lang: Locale; t: NavText }) {
         </ul>
 
         <div className="flex items-center gap-2">
-          <LanguageSwitch lang={lang} t={t} className="mr-2 hidden lg:flex" />
-          <Button href="#contact" size="sm">
+          <LanguageSwitch lang={lang} t={t} alternateHref={alternateHref} className="mr-2 hidden lg:flex" />
+          <Button href={contactHref} size="sm">
             {t.nav.cta}
           </Button>
 
@@ -156,15 +175,16 @@ export default function Nav({ lang, t }: { lang: Locale; t: NavText }) {
             <li key={l.href}>
               <a
                 href={l.href}
+                aria-current={l.current ? "page" : undefined}
                 onClick={() => setOpen(false)}
-                className="block py-3 font-display text-xl text-ink hover:text-primary"
+                className="block py-3 font-display text-xl text-ink hover:text-primary aria-[current=page]:text-primary"
               >
                 {l.label}
               </a>
             </li>
           ))}
         </ul>
-        <LanguageSwitch lang={lang} t={t} className="mt-4 -ml-2 border-t border-hairline pt-4" />
+        <LanguageSwitch lang={lang} t={t} alternateHref={alternateHref} className="mt-4 -ml-2 border-t border-hairline pt-4" />
       </div>
     </header>
   );

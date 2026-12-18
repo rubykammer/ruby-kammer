@@ -20,7 +20,7 @@ const extraPrices: { price: string; monthly?: boolean }[] = [{ price: "€1,200"
 // The time a package takes, in a small plain line under its name
 const timeLine = "text-sm font-semibold text-secondary";
 
-export default function Services({ t }: { t: Dictionary }) {
+export default function Services({ t, level = 2 }: { t: Dictionary; level?: 1 | 2 }) {
   const s = t.services;
   const packages = s.packages.map((p, i) => ({ ...p, ...packagePrices[i] }));
   const extras = s.extras.map((e, i) => ({ ...e, ...extraPrices[i] }));
@@ -30,6 +30,7 @@ export default function Services({ t }: { t: Dictionary }) {
       <div className="border-t border-hairline py-20 sm:py-28">
         <SectionHeading
           id="services-heading"
+          level={level}
           title={SHOW_PRICES ? s.titleWithPrices : s.title}
           intro={s.intro}
         />

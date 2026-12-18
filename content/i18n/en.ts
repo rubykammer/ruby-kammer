@@ -8,6 +8,31 @@ export const en = {
       "I design and build websites, landing pages and web apps for small businesses. Working remotely, in English and Italian.",
     ogLocale: "en_GB",
   },
+  // Title (shown before "| Second Take Studio") and description of each page, for Google and link previews
+  pages: {
+    work: {
+      title: "Work: websites and web apps",
+      description:
+        "Websites, web apps and brand work by Ruby Rachel: a health platform with AI and payments, client portfolio sites and a villa rental redesign.",
+    },
+    services: {
+      title: "Web design services for small businesses",
+      description:
+        "Landing pages, websites, web apps, UX redesigns and care plans for small businesses, with a free first call, a fixed written quote and clear timelines.",
+    },
+    about: {
+      title: "About Ruby Rachel, web designer and developer",
+      description:
+        "I’m Ruby, a bilingual web designer and developer working remotely in English and Italian. Second Take Studio is just me, from the first call to launch day.",
+    },
+    contact: {
+      title: "Contact: start a project",
+      description:
+        "Tell me about your website or web app project. A few lines is plenty, and I reply within two working days, in English or Italian.",
+    },
+    // after the project name in the page title, e.g. "Navia – Electric boats: case study"
+    caseStudy: "case study",
+  },
   a11y: {
     skip: "Skip to content",
     mainNav: "Main",
@@ -46,6 +71,9 @@ export const en = {
     myRole: "My role",
     howItWorks: "How it works",
     visit: "Visit site",
+    readMore: "Read more",
+    allWork: "All work",
+    moreWork: "More work",
     projects: {
       "menstrual-group": {
         name: "The Menstrual Group",
@@ -192,6 +220,7 @@ export const en = {
     emailSubject: "New project – Second Take Studio",
   },
   footer: {
+    pagesNav: "Site pages",
     backToTop: "Back to top ↑",
   },
 };

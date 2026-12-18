@@ -3,7 +3,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import Rich from "@/components/ui/Rich";
 import type { Dictionary } from "@/content/i18n/en";
 
-export default function About({ t }: { t: Dictionary }) {
+export default function About({ t, level = 2 }: { t: Dictionary; level?: 1 | 2 }) {
   return (
     <section id="about" aria-labelledby="about-heading" className="mx-auto max-w-6xl px-5 sm:px-8">
       <div className="grid items-center gap-12 border-t border-hairline py-20 sm:py-28 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
@@ -19,7 +19,7 @@ export default function About({ t }: { t: Dictionary }) {
         </div>
 
         <div>
-          <SectionHeading id="about-heading" title={t.about.title} />
+          <SectionHeading id="about-heading" title={t.about.title} level={level} />
 
           <div className="mt-6 space-y-5 text-lg text-ink-soft">
             {t.about.paragraphs.map((text) => (

@@ -6,7 +6,7 @@ import type { Dictionary } from "@/content/i18n/en";
 // Joins short items with a non-breaking space before each "·", so no line starts with one.
 const dotted = (items: string[]) => items.join("\u00a0· ");
 
-export default function Hero({ t }: { t: Dictionary }) {
+export default function Hero({ t, servicesHref }: { t: Dictionary; servicesHref: string }) {
   return (
     <section aria-labelledby="hero-heading" className="mx-auto max-w-6xl px-5 pb-20 pt-6 sm:px-8 sm:pb-24 sm:pt-10">
       {/* Brand area, shown as a website mid-build: a browser window on a placeholder address,
@@ -108,7 +108,7 @@ export default function Hero({ t }: { t: Dictionary }) {
                 <path d="M12 5v14m0 0l-5-5m5 5l5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </Button>
-            <Button href="#services" variant="secondary">
+            <Button href={servicesHref} variant="secondary">
               {t.hero.seeServices}
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                 <path d="M12 5v14m0 0l-5-5m5 5l5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />

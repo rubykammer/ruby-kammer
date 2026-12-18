@@ -5,10 +5,17 @@ type BrowserFrameProps = {
   alt: string;
   url: string;
   badge?: React.ReactNode; // shown over the top-right corner of the screenshot
+  sizes?: string; // image widths; the default fits the two-column work grid
 };
 
 /** A simple browser window (three dots + address bar) around a screenshot. */
-export default function BrowserFrame({ src, alt, url, badge }: BrowserFrameProps) {
+export default function BrowserFrame({
+  src,
+  alt,
+  url,
+  badge,
+  sizes = "(min-width: 1152px) 528px, (min-width: 768px) 50vw, 100vw",
+}: BrowserFrameProps) {
   const host = new URL(url).host.replace(/^www\./, "");
 
   return (
@@ -33,7 +40,7 @@ export default function BrowserFrame({ src, alt, url, badge }: BrowserFrameProps
           alt={alt}
           width={1440}
           height={900}
-          sizes="(min-width: 1152px) 528px, (min-width: 768px) 50vw, 100vw"
+          sizes={sizes}
           className="block h-auto w-full"
         />
         {badge && <div className="absolute right-3 top-3">{badge}</div>}

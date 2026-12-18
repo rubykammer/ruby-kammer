@@ -9,6 +9,29 @@ export const it: Dictionary = {
       "Progetto e realizzo siti web, landing page e web app per piccole imprese. Lavoro da remoto, in italiano e in inglese.",
     ogLocale: "it_IT",
   },
+  pages: {
+    work: {
+      title: "Lavori: siti web e web app",
+      description:
+        "Siti web, web app e progetti di branding di Ruby Rachel: una piattaforma sulla salute con AI e pagamenti, siti portfolio per clienti e il redesign di un sito di ville in affitto.",
+    },
+    services: {
+      title: "Servizi di web design per piccole imprese",
+      description:
+        "Landing page, siti web, web app, redesign UX e piani di assistenza per piccole imprese, con una prima chiamata gratuita, un preventivo scritto e tempi chiari.",
+    },
+    about: {
+      title: "Chi sono: Ruby Rachel, web designer e sviluppatrice",
+      description:
+        "Sono Ruby, web designer e sviluppatrice bilingue: lavoro da remoto, in italiano e in inglese. Second Take Studio sono io, dalla prima chiamata al giorno del lancio.",
+    },
+    contact: {
+      title: "Contatti: inizia un progetto",
+      description:
+        "Raccontami il tuo progetto di sito o web app. Bastano poche righe: rispondo entro due giorni lavorativi, in italiano o in inglese.",
+    },
+    caseStudy: "caso studio",
+  },
   a11y: {
     skip: "Vai al contenuto",
     mainNav: "Principale",
@@ -46,6 +69,9 @@ export const it: Dictionary = {
     myRole: "Il mio ruolo",
     howItWorks: "Come funziona",
     visit: "Visita il sito",
+    readMore: "Scopri di più",
+    allWork: "Tutti i lavori",
+    moreWork: "Altri lavori",
     projects: {
       "menstrual-group": {
         name: "The Menstrual Group",
@@ -202,6 +228,7 @@ export const it: Dictionary = {
     emailSubject: "Nuovo progetto – Second Take Studio",
   },
   footer: {
+    pagesNav: "Pagine del sito",
     backToTop: "Torna su ↑",
   },
 };

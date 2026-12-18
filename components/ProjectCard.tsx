@@ -7,11 +7,13 @@ const pill =
 export default function ProjectCard({
   slug,
   url,
+  href,
   text,
   t,
 }: {
   slug: string;
   url: string;
+  href: string; // the project's own page
   text: ProjectText;
   t: Dictionary;
 }) {
@@ -34,7 +36,11 @@ export default function ProjectCard({
       />
 
       <div className="flex flex-1 flex-col pt-8">
-        <h3 className="text-2xl sm:text-[1.9rem]">{name}</h3>
+        <h3 className="text-2xl sm:text-[1.9rem]">
+          <a href={href} className="transition-colors hover:text-primary">
+            {name}
+          </a>
+        </h3>
         <p className="mt-4 text-ink-soft">{summary}</p>
 
         <dl className="mt-6 space-y-4 text-[0.95rem]">
@@ -80,7 +86,11 @@ export default function ProjectCard({
           </details>
         )}
 
-        <div className="mt-auto pt-8">
+        <div className="mt-auto flex flex-wrap gap-3 pt-8">
+          <a href={href} className={pill}>
+            {t.work.readMore}
+            <span className="sr-only">: {name}</span>
+          </a>
           <a href={url} target="_blank" rel="noopener noreferrer" className={pill}>
             {t.work.visit}
             <span className="sr-only">
