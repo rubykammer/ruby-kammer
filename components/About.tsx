@@ -21,7 +21,7 @@ export default function About({ t }: { t: Dictionary }) {
             <span className="absolute left-7 top-6 font-display text-8xl font-bold lowercase leading-none tracking-[-0.06em] text-white sm:text-9xl">
               st
             </span>
-            <BrandWave className="absolute inset-x-0 bottom-0 -z-10 h-[55%] w-full" />
+            <BrandWave className="absolute inset-x-0 bottom-0 -z-10 h-[40%] w-full" />
           </div>
         </div>
 

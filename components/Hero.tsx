@@ -32,11 +32,11 @@ export default function Hero({ t }: { t: Dictionary }) {
         </p>
 
         {/* the studio's promise, in three short steps */}
-        <p className="relative z-10 mt-5 max-w-md text-sm font-semibold text-white/90 sm:mt-6 sm:text-base">
+        <p className="relative z-10 mt-5 max-w-md text-balance text-sm font-semibold text-white/90 sm:mt-6 sm:text-base">
           {dotted(t.hero.promise)}
         </p>
 
-        <BrandWave className="absolute inset-x-0 bottom-0 -z-10 h-[58%] w-full" />
+        <BrandWave className="absolute inset-x-0 bottom-0 -z-10 h-[42%] w-full" />
       </div>
 
       {/* Headline and actions */}

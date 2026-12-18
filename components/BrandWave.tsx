@@ -1,43 +1,46 @@
 /**
  * The brand wave for the rust cards, drawn in SVG (no image files, no filters).
  *
- * A thin dashed white line (the first sketch of an idea) sits above a set of clean,
- * flat bands in the brand colours (the same idea, taken on board and refined): a
- * "second take". Flat fills only, so it is crisp and quick to draw on phones.
- * Decorative only.
+ * A dotted white line (the first sketch of an idea) above five thin, parallel lines in
+ * the brand colours (the same idea, taken on board and refined): a "second take".
+ * Kept quiet on purpose: thin lines that stay the same weight at every screen size,
+ * in the lower part of the card, clear of the text. Decorative only.
  */
 
-// One gentle wave; every band is this path moved down, so they stay parallel.
-const wave = "M-60 400C160 400 300 220 560 230S920 410 1260 290";
+// One gentle wave across a wide, short box; every line is this path moved down.
+const wave = "M0 190C220 190 360 80 620 90S980 200 1200 140";
 
-// Top to bottom. Each band is drawn a little thinner than the step, leaving a hairline of rust between.
-const bands = ["#ffffff", "#c4b5fd", "#93c5fd", "#f9a8d4", "#fde68a"];
-const STEP = 22;
-const WIDTH = 16;
+const lines = ["#ffffff", "#c4b5fd", "#93c5fd", "#f9a8d4", "#fde68a"];
+const STEP = 16; // gap between lines, in drawing units
 
 export default function BrandWave({ className = "" }: { className?: string }) {
   return (
     <div className={className} aria-hidden="true">
-      <svg
-        viewBox="0 0 1200 560"
-        preserveAspectRatio="xMidYMax slice"
-        focusable="false"
-        className="absolute inset-0 h-full w-full"
-      >
-        <g fill="none">
-          {/* first take: a loose dashed sketch of the line */}
+      {/* "none" stretches the wave to the card; non-scaling strokes keep the lines thin */}
+      <svg viewBox="0 0 1200 300" preserveAspectRatio="none" focusable="false" className="absolute inset-0 h-full w-full">
+        <g fill="none" vectorEffect="non-scaling-stroke">
+          {/* first take: a loose dotted sketch of the line */}
           <path
             d={wave}
             stroke="#ffffff"
-            strokeWidth="2"
-            strokeDasharray="2 12"
+            strokeWidth="1.5"
+            strokeDasharray="1 9"
             strokeLinecap="round"
-            opacity="0.7"
-            transform="translate(0 -48)"
+            opacity="0.55"
+            vectorEffect="non-scaling-stroke"
+            transform="translate(0 -34)"
           />
           {/* second take: the same line, refined into the brand colours */}
-          {bands.map((colour, i) => (
-            <path key={colour} d={wave} stroke={colour} strokeWidth={WIDTH} transform={`translate(0 ${i * STEP})`} />
+          {lines.map((colour, i) => (
+            <path
+              key={colour}
+              d={wave}
+              stroke={colour}
+              strokeWidth="3"
+              opacity={i === 0 ? 0.9 : 0.85}
+              vectorEffect="non-scaling-stroke"
+              transform={`translate(0 ${i * STEP})`}
+            />
           ))}
         </g>
       </svg>
