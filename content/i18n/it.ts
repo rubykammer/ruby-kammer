@@ -196,6 +196,7 @@ export const it: Dictionary = {
     label: "Lo studio",
     title: "Chi c’è *dietro lo studio.*",
     byline: "di Ruby Rachel",
+    photoAlt: "Ritratto di Ruby Rachel",
     paragraphs: [
       "*Second Take Studio* è lo studio di web design di Ruby Rachel. Il nome dice tutto: tu mi porti la tua attività, io la prendo a cuore e le do un secondo sguardo attento, poi progetto un sito che le somigli davvero.",
       "Con Claude Code passo dall’idea al sito online in settimane, non in mesi, ma l’AI non sostituisce il ragionamento. Controllo ogni dettaglio a mano e ti tengo coinvolto dalla prima chiamata al lancio, così sul tuo sito nulla arriva a sorpresa.",

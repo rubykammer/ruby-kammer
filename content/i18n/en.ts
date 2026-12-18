@@ -185,6 +185,7 @@ export const en = {
     label: "About",
     title: "About *the studio.*",
     byline: "by Ruby Rachel",
+    photoAlt: "Portrait of Ruby Rachel",
     paragraphs: [
       "*Second Take Studio* is the web design studio of Ruby Rachel. The name is the idea: you bring me your business, I take it on board and give it a careful second look, then design a site that truly fits it.",
       "I use Claude Code to build in weeks, not months, but AI doesn’t replace the thinking. I check every detail by hand and keep you in the loop from the first call to launch, so nothing on your site comes as a surprise.",

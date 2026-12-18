@@ -1,3 +1,4 @@
+import Image from "next/image";
 import SectionHeading from "@/components/ui/SectionHeading";
 import BrandWave from "@/components/BrandWave";
 import Rich from "@/components/ui/Rich";
@@ -13,15 +14,19 @@ export default function About({ t }: { t: Dictionary }) {
             className="absolute -bottom-3 -right-3 h-full w-full rounded-card border border-secondary/30"
             aria-hidden="true"
           />
-          {/* Brand tile (no photo): the studio monogram on rust with the brand wave */}
-          <div
-            className="relative isolate aspect-[4/5] overflow-hidden rounded-card rust-blend shadow-soft"
-            aria-hidden="true"
-          >
-            <span className="absolute left-7 top-6 font-display text-8xl font-bold lowercase leading-none tracking-[-0.06em] text-white sm:text-9xl">
-              st
-            </span>
-            <BrandWave className="absolute inset-x-0 bottom-0 -z-10 h-[40%] w-full" />
+          {/* Brand tile: Ruby's round portrait on the rust glow, the brand wave underneath */}
+          <div className="relative isolate flex aspect-[4/5] justify-center overflow-hidden rounded-card rust-blend shadow-soft">
+            {/* capped at 17rem so the 552px photo stays sharp on retina screens */}
+            <div className="relative mt-[12%] aspect-square w-[70%] max-w-[17rem] self-start overflow-hidden rounded-full ring-4 ring-white/90 shadow-soft">
+              <Image
+                src="/about/ruby-round.jpg"
+                alt={t.about.photoAlt}
+                fill
+                sizes="(min-width: 768px) 272px, 70vw"
+                className="object-cover"
+              />
+            </div>
+            <BrandWave className="absolute inset-x-0 bottom-0 -z-10 h-[34%] w-full" />
           </div>
         </div>
 
