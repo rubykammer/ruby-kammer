@@ -10,21 +10,19 @@ export default function Work({ t }: { t: Dictionary }) {
       <div className="border-t border-hairline py-20 sm:py-28">
         <SectionHeading
           id="work-heading"
-          label={t.work.label}
           title={<Rich text={t.work.title} />}
           intro={t.work.intro}
         />
 
         {/* Editorial grid: hairlines between columns and rows instead of boxed cards */}
-        <div className="mt-14 grid border-t border-hairline md:grid-cols-2">
-          {projects.map((p, i) => (
+        <div className="mt-12 grid border-t border-hairline md:grid-cols-2">
+          {projects.map((p) => (
             <ProjectCard
               key={p.slug}
               slug={p.slug}
               url={p.url}
               text={t.work.projects[p.slug]}
               t={t}
-              revealDelay={(i % 2) * 120}
             />
           ))}
         </div>

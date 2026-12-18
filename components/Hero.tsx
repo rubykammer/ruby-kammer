@@ -10,18 +10,13 @@ export default function Hero({ t }: { t: Dictionary }) {
   return (
     <section aria-labelledby="hero-heading" className="mx-auto max-w-6xl px-5 pb-20 pt-6 sm:px-8 sm:pb-24 sm:pt-10">
       {/* Brand area: big wordmark on a rust glow that melts into the page, brand wave underneath */}
-      <div className="intro relative isolate flex min-h-[26rem] flex-col px-6 pt-6 sm:min-h-[32rem] sm:px-10 sm:pt-9 lg:min-h-[36rem]">
+      <div className="relative isolate flex min-h-[26rem] flex-col px-6 pt-6 sm:min-h-[32rem] sm:px-10 sm:pt-9 lg:min-h-[36rem]">
         {/* the glow bleeds a little past the text column and fades to nothing at every edge */}
         <div className="rust-blend melt absolute -inset-x-5 -inset-y-6 -z-20 sm:-inset-x-8" aria-hidden="true" />
-        <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/45 bg-black/10 px-3.5 py-1.5 whitespace-nowrap text-[0.6rem] font-bold uppercase tracking-[0.12em] text-white sm:text-xs sm:tracking-[0.16em]">
-          <span className="h-2 w-2 shrink-0 rounded-full bg-white" aria-hidden="true" />
-          {t.hero.pill}
-        </span>
-
         {/* The wordmark repeats the studio name, which the nav already gives screen readers */}
         <p
           aria-hidden="true"
-          className="relative z-10 mt-8 pr-14 font-display text-[clamp(3.4rem,9vw,7.2rem)] font-bold lowercase leading-[0.9] tracking-[-0.05em] text-white sm:mt-10 sm:pr-20"
+          className="relative z-10 mt-6 pr-14 font-display text-[clamp(3.4rem,9vw,7.2rem)] font-bold lowercase leading-[0.9] tracking-[-0.05em] text-white sm:mt-10 sm:pr-20"
         >
           second{" "}
           <span className="relative whitespace-nowrap">
@@ -33,9 +28,8 @@ export default function Hero({ t }: { t: Dictionary }) {
           </span>
         </p>
 
-        {/* the studio's promise, in three short steps */}
         <p className="relative z-10 mt-5 max-w-md text-balance text-sm font-semibold text-white/90 sm:mt-6 sm:text-base">
-          {dotted(t.hero.promise)}
+          {t.hero.promise}
         </p>
 
         <BrandWave className="fade-sides absolute inset-x-0 bottom-0 -z-10 h-[42%] w-full" />
@@ -45,15 +39,12 @@ export default function Hero({ t }: { t: Dictionary }) {
       <div className="mt-12 lg:mt-14">
         <h1
           id="hero-heading"
-          style={{ "--intro-delay": "180ms" } as React.CSSProperties}
-          className="intro font-display text-[2.3rem] font-medium leading-[1.08] tracking-[-0.03em] sm:text-5xl lg:text-[3.6rem]"
+          className="max-w-4xl font-display text-[2.3rem] font-medium leading-[1.08] tracking-[-0.03em] sm:text-5xl lg:text-[3.6rem]"
         >
-          <Rich text={t.hero.title} render={(part) => <span className="iri-text lg:block">{part}</span>} />
+          {t.hero.title}
         </h1>
 
-        <div
-          style={{ "--intro-delay": "320ms" } as React.CSSProperties}
-          className="intro mt-8 flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
+        <div className="mt-8 flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
           <div>
             <p className="max-w-2xl text-pretty text-lg text-ink">
               <Rich text={t.hero.lede} render={(part) => <span className="text-primary">{part}</span>} />

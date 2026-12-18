@@ -1,13 +1,11 @@
 import { ImageResponse } from "next/og";
 import { ogFonts } from "@/lib/og-fonts";
 
-export const alt = "Second Take Studio — Websites and web apps, designed and built.";
+export const alt = "Second Take Studio: websites for small businesses, by Ruby Rachel";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const iridescent = "linear-gradient(100deg, #f0abfc 0%, #c4b5fd 30%, #f9a8d4 55%, #fdba9a 78%, #fde68a 100%)";
-
-// Social preview: the hero's rust brand card, with the wordmark and headline.
+// Social preview: the wordmark on the rust glow, with one plain line underneath.
 export default async function OpengraphImage() {
   return new ImageResponse(
     (
@@ -17,35 +15,15 @@ export default async function OpengraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "56px 72px 64px",
+          justifyContent: "center",
+          padding: "64px 72px",
           fontFamily: "Lato",
           color: "#FFFFFF",
           backgroundColor: "#9E5446",
-          // soft iridescent glow, a nod to the brand wave
           backgroundImage:
-            "radial-gradient(ellipse 60% 55% at 95% 110%, rgba(196,181,253,0.55) 0%, rgba(249,168,212,0.25) 45%, rgba(158,84,70,0) 75%)",
+            "radial-gradient(ellipse 70% 60% at 0% 0%, #7C3A31 0%, rgba(124,58,49,0) 70%), radial-gradient(ellipse 60% 55% at 100% 15%, #8A4A5C 0%, rgba(138,74,92,0) 70%)",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 12,
-            alignSelf: "flex-start",
-            padding: "10px 20px",
-            borderRadius: 999,
-            border: "1.5px solid rgba(255,255,255,0.45)",
-            backgroundColor: "rgba(255,255,255,0.1)",
-            fontSize: 18,
-            fontWeight: 900,
-            letterSpacing: "0.18em",
-          }}
-        >
-          <div style={{ width: 10, height: 10, borderRadius: 999, backgroundColor: "#FFFFFF" }} />
-          WEB DESIGN · DEVELOPMENT — AI-FIRST
-        </div>
-
         <div style={{ display: "flex", alignItems: "flex-start", fontFamily: "Unbounded" }}>
           <div style={{ fontSize: 118, fontWeight: 700, letterSpacing: "-0.06em", lineHeight: 1, whiteSpace: "nowrap" }}>
             second take
@@ -65,21 +43,8 @@ export default async function OpengraphImage() {
           </div>
         </div>
 
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            fontFamily: "Unbounded",
-            fontWeight: 500,
-            fontSize: 44,
-            letterSpacing: "-0.03em",
-            lineHeight: 1.15,
-          }}
-        >
-          <span>Websites and web apps,&nbsp;</span>
-          <span style={{ backgroundImage: iridescent, backgroundClip: "text", color: "transparent" }}>
-            designed and built.
-          </span>
+        <div style={{ marginTop: 40, fontSize: 40, fontWeight: 400, lineHeight: 1.25 }}>
+          Websites for small businesses, by Ruby Rachel
         </div>
       </div>
     ),

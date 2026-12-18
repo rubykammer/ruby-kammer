@@ -1,11 +1,11 @@
 // All the English text on the site. The Italian version, with the same shape, is in it.ts.
-// Words between *stars* are shown in the iridescent accent (headings) or highlighted (text).
+// Words between *stars* are highlighted in body text.
 
 export const en = {
   meta: {
-    title: "Second Take Studio — Websites designed around your business, with care",
+    title: "Second Take Studio | Websites for small businesses, by Ruby Rachel",
     description:
-      "Custom websites, landing pages and web apps for small businesses. I listen first, design every detail with care, and keep you in the loop from start to launch. Working remotely, in English and Italian.",
+      "I design and build websites, landing pages and web apps for small businesses. Working remotely, in English and Italian.",
     ogLocale: "en_GB",
   },
   a11y: {
@@ -29,21 +29,18 @@ export const en = {
     switchTo: "Italiano",
   },
   hero: {
-    pill: "Web design studio · Made with care",
-    title: "Your idea, *taken on board.*",
-    // three short steps on the brand card
-    promise: ["Listen first", "Design with care", "Keep you in the loop"],
-    lede: "I take the time to understand your business, then design and build your site around it. AI makes me fast; *the care in every detail, and talking with you at every step,* is all me.",
+    title: "I design and build websites for small businesses.",
+    // one line under the wordmark on the brand card
+    promise: "Web design and development by Ruby Rachel",
+    lede: "Tell me about your business and I’ll ask a lot of questions before I design anything. You deal with me from the first call to launch day, and you see the site as it comes together.",
     services: ["UI/UX design", "Landing pages", "Websites", "Web apps"],
     location: ["Bilingual EN / IT", "Working remotely"],
     seeWork: "See my work",
     seeServices: "See services",
   },
   work: {
-    label: "Selected work",
-    title: "Sites and apps I’ve designed, built *and launched.*",
-    intro:
-      "From full-stack web apps to client portfolios and brand launches, each one built to get visitors to take the next step.",
+    title: "Recent work",
+    intro: "A health platform I built from scratch, two client sites, and a redesign I’m in the middle of.",
     whatIBuilt: "What I built",
     myRole: "My role",
     howItWorks: "How it works",
@@ -104,12 +101,9 @@ export const en = {
     } as Record<string, ProjectText>,
   },
   services: {
-    label: "Services",
-    labelWithPrices: "Services & prices",
-    title: "What I can *build for you.*",
-    intro:
-      "Every project starts with a free call and a written quote, so you know exactly what you’re getting, and when, before anything begins.",
-    popular: "Most popular",
+    title: "Services",
+    titleWithPrices: "Services and prices",
+    intro: "Every project starts with a free call and a written quote, so you know the price and the dates before we start.",
     from: "from",
     perMonth: "/month",
     // same order as the prices in components/Services.tsx
@@ -150,10 +144,7 @@ export const en = {
     priceExtras: ["extra page €250", "copywriting €80/page", "extra work €45/hour"],
   },
   process: {
-    label: "Process",
-    title: "How a project *works.*",
-    intro: "Four clear steps, and you’ll hear from me at every one of them.",
-    // same order as the icons in components/Process.tsx
+    title: "How a project goes",
     steps: [
       { title: "Free call", text: "30 minutes where I mostly listen: your business, your customers and what the site needs to do." },
       { title: "Fixed quote", text: "Scope, price and timeline in writing. 50% to start." },
@@ -162,14 +153,13 @@ export const en = {
         text: "Wireframes, then the real site. You see it take shape as we go, with two rounds of changes included.",
       },
       {
-        title: "Launch & care",
+        title: "Launch",
         text: "I put it live, set up analytics, and you pay the remaining 50%. Optional care plan after.",
       },
     ],
   },
   skills: {
-    label: "Skills",
-    title: "Tools *&* skills.",
+    title: "Tools I use",
     groups: [
       { name: "Design", items: ["UI/UX", "Wireframes", "Prototypes", "Responsive design", "Branding (Figma, Canva)"] },
       { name: "Build", items: ["Claude Code", "HTML", "CSS", "JavaScript", "React", "Next.js", "Squarespace"] },
@@ -182,25 +172,25 @@ export const en = {
     ],
   },
   about: {
-    label: "About",
-    title: "About *the studio.*",
+    title: "About me",
     byline: "by Ruby Rachel",
     photoAlt: "Portrait of Ruby Rachel",
     paragraphs: [
-      "*Second Take Studio* is the web design studio of Ruby Rachel. The name is the idea: you bring me your business, I take it on board and give it a careful second look, then design a site that truly fits it.",
-      "I use Claude Code to build in weeks, not months, but AI doesn’t replace the thinking. I check every detail by hand and keep you in the loop from the first call to launch, so nothing on your site comes as a surprise.",
-      "I’ve spent five years working remotely with luxury travel brands and an electric-boat startup, so I know what it takes to turn visitors into customers. I work in English and Italian.",
+      "I’m Ruby, and Second Take Studio is just me. I design and build every site myself, and I’m who you talk to from the first call to launch day.",
+      "The name comes from how I like to work: you bring me your business, and I take a slow second look at it before I start designing.",
+      "Before this I spent five years working remotely with luxury travel brands and an electric-boat startup, which taught me a lot about what makes visitors get in touch, and what makes them leave.",
+      "I build with Claude Code, so most sites are ready in a few weeks. The design decisions and the checking are mine. I work in English and Italian.",
     ],
   },
   contact: {
-    label: "Contact",
-    title: "Tell me about *your project*",
-    text: "Send me a few lines about what you need. I’ll reply within two working days with next steps and a time for a free call.",
+    title: "Tell me about your project",
+    text: "A few lines about what you need is plenty. I reply within two working days.",
+    // shown before the email address
+    orWrite: "Or write to",
     email: "Email me",
     emailSubject: "New project – Second Take Studio",
   },
   footer: {
-    builtWith: "Made with care",
     backToTop: "Back to top ↑",
   },
 };

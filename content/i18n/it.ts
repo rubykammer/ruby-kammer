@@ -1,12 +1,12 @@
 // All the Italian text on the site, in the same shape as en.ts.
-// Words between *stars* are shown in the iridescent accent (headings) or highlighted (text).
+// Words between *stars* are highlighted in body text.
 import type { Dictionary } from "./en";
 
 export const it: Dictionary = {
   meta: {
-    title: "Second Take Studio — Siti pensati per la tua attività, con cura",
+    title: "Second Take Studio | Siti web per piccole imprese, di Ruby Rachel",
     description:
-      "Siti web, landing page e web app su misura per piccole imprese. Prima ascolto, poi curo ogni dettaglio e ti tengo aggiornato dall’inizio al lancio. Lavoro da remoto, in italiano e in inglese.",
+      "Progetto e realizzo siti web, landing page e web app per piccole imprese. Lavoro da remoto, in italiano e in inglese.",
     ogLocale: "it_IT",
   },
   a11y: {
@@ -24,26 +24,23 @@ export const it: Dictionary = {
     homepageOf: "Homepage di {name}",
   },
   nav: {
-    links: { work: "Lavori", services: "Servizi", process: "Metodo", about: "Lo studio", contact: "Contatti" },
+    links: { work: "Lavori", services: "Servizi", process: "Metodo", about: "Chi sono", contact: "Contatti" },
     cta: "Inizia un progetto",
     // label of the language switch, read as "English" by screen readers
     switchTo: "English",
   },
   hero: {
-    pill: "Studio di web design · Fatto con cura",
-    title: "La tua idea, *presa a cuore.*",
-    promise: ["Prima ascolto", "Progetto con cura", "Ti tengo aggiornato"],
-    lede: "Mi prendo il tempo di capire la tua attività, poi progetto e realizzo il sito su misura per lei. L’AI mi rende veloce; *la cura per ogni dettaglio, e il dialogo con te a ogni passo,* sono tutti miei.",
+    title: "Progetto e realizzo siti web per piccole imprese.",
+    promise: "Web design e sviluppo di Ruby Rachel",
+    lede: "Raccontami la tua attività: prima di disegnare qualsiasi cosa ti farò parecchie domande. Dalla prima chiamata al giorno del lancio parli sempre con me, e vedi il sito mentre prende forma.",
     services: ["Design UI/UX", "Landing page", "Siti web", "Web app"],
     location: ["Bilingue IT / EN", "Lavoro da remoto"],
     seeWork: "Guarda i lavori",
     seeServices: "Scopri i servizi",
   },
   work: {
-    label: "Lavori selezionati",
-    title: "Siti e app che ho progettato, realizzato *e lanciato.*",
-    intro:
-      "Dalle web app full-stack ai portfolio per clienti e al lancio di nuovi brand: ognuno pensato per portare i visitatori al passo successivo.",
+    title: "Lavori recenti",
+    intro: "Una piattaforma sulla salute costruita da zero, due siti per clienti e un redesign a cui sto lavorando adesso.",
     whatIBuilt: "Cosa ho realizzato",
     myRole: "Il mio ruolo",
     howItWorks: "Come funziona",
@@ -107,12 +104,9 @@ export const it: Dictionary = {
     },
   },
   services: {
-    label: "Servizi",
-    labelWithPrices: "Servizi e prezzi",
-    title: "Cosa posso *realizzare per te.*",
-    intro:
-      "Ogni progetto inizia con una chiamata gratuita e un preventivo scritto, così sai esattamente cosa ricevi, e quando, prima di cominciare.",
-    popular: "Il più richiesto",
+    title: "Servizi",
+    titleWithPrices: "Servizi e prezzi",
+    intro: "Ogni progetto inizia con una chiamata gratuita e un preventivo scritto, così conosci prezzo e tempi prima di cominciare.",
     from: "da",
     perMonth: "/mese",
     // same order as the prices in components/Services.tsx
@@ -158,10 +152,7 @@ export const it: Dictionary = {
     priceExtras: ["pagina aggiuntiva €250", "copywriting €80/pagina", "lavoro extra €45/ora"],
   },
   process: {
-    label: "Metodo",
-    title: "Come funziona *un progetto.*",
-    intro: "Quattro passaggi chiari, e a ognuno ti tengo aggiornato.",
-    // same order as the icons in components/Process.tsx
+    title: "Come si svolge un progetto",
     steps: [
       {
         title: "Chiamata gratuita",
@@ -173,14 +164,13 @@ export const it: Dictionary = {
         text: "Prima i wireframe, poi il sito vero e proprio. Lo vedi prendere forma passo dopo passo, con due giri di modifiche inclusi.",
       },
       {
-        title: "Lancio e assistenza",
+        title: "Lancio",
         text: "Metto il sito online, configuro le statistiche e tu saldi il restante 50%. Poi, se vuoi, un piano di assistenza.",
       },
     ],
   },
   skills: {
-    label: "Competenze",
-    title: "Strumenti *e* competenze.",
+    title: "Gli strumenti che uso",
     groups: [
       { name: "Design", items: ["UI/UX", "Wireframe", "Prototipi", "Design responsive", "Branding (Figma, Canva)"] },
       { name: "Sviluppo", items: ["Claude Code", "HTML", "CSS", "JavaScript", "React", "Next.js", "Squarespace"] },
@@ -193,25 +183,24 @@ export const it: Dictionary = {
     ],
   },
   about: {
-    label: "Lo studio",
-    title: "Chi c’è *dietro lo studio.*",
+    title: "Chi sono",
     byline: "di Ruby Rachel",
     photoAlt: "Ritratto di Ruby Rachel",
     paragraphs: [
-      "*Second Take Studio* è lo studio di web design di Ruby Rachel. Il nome dice tutto: tu mi porti la tua attività, io la prendo a cuore e le do un secondo sguardo attento, poi progetto un sito che le somigli davvero.",
-      "Con Claude Code passo dall’idea al sito online in settimane, non in mesi, ma l’AI non sostituisce il ragionamento. Controllo ogni dettaglio a mano e ti tengo coinvolto dalla prima chiamata al lancio, così sul tuo sito nulla arriva a sorpresa.",
-      "Da cinque anni lavoro da remoto con brand di viaggi di lusso e una startup di barche elettriche, quindi so cosa serve per trasformare i visitatori in clienti. Lavoro in italiano e in inglese.",
+      "Sono Ruby, e Second Take Studio sono io. Progetto e realizzo ogni sito personalmente, e dalla prima chiamata al giorno del lancio parli sempre con me.",
+      "Il nome viene dal mio modo di lavorare: tu mi porti la tua attività e io le do un secondo sguardo, con calma, prima di iniziare a progettare.",
+      "Prima di questo ho lavorato per cinque anni da remoto con brand di viaggi di lusso e una startup di barche elettriche, e ho imparato parecchio su cosa spinge un visitatore a scriverti, e cosa lo fa andare via.",
+      "Sviluppo con Claude Code, quindi di solito un sito è pronto in qualche settimana. Le scelte di design e i controlli restano miei. Lavoro in italiano e in inglese.",
     ],
   },
   contact: {
-    label: "Contatti",
-    title: "Raccontami *il tuo progetto*",
-    text: "Scrivimi due righe su ciò che ti serve. Ti rispondo entro due giorni lavorativi con i prossimi passi e un orario per una chiamata gratuita.",
+    title: "Raccontami il tuo progetto",
+    text: "Bastano due righe su ciò che ti serve. Ti rispondo entro due giorni lavorativi.",
+    orWrite: "Oppure scrivi a",
     email: "Scrivimi",
     emailSubject: "Nuovo progetto – Second Take Studio",
   },
   footer: {
-    builtWith: "Fatto con cura",
     backToTop: "Torna su ↑",
   },
 };

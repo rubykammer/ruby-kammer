@@ -7,7 +7,6 @@ import Process from "@/components/Process";
 import Skills from "@/components/Skills";
 import About from "@/components/About";
 import Contact, { Footer } from "@/components/Contact";
-import RevealOnScroll from "@/components/RevealOnScroll";
 import { getDictionary, hasLocale } from "@/lib/i18n";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
@@ -35,7 +34,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
         <Contact t={t} />
       </main>
       <Footer t={t} />
-      <RevealOnScroll />
     </>
   );
 }

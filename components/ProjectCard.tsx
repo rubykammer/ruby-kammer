@@ -1,5 +1,4 @@
 import BrowserFrame from "@/components/ui/BrowserFrame";
-import Tag from "@/components/ui/Tag";
 import type { Dictionary, ProjectText } from "@/content/i18n/en";
 
 const pill =
@@ -10,20 +9,16 @@ export default function ProjectCard({
   url,
   text,
   t,
-  revealDelay = 0,
 }: {
   slug: string;
   url: string;
   text: ProjectText;
   t: Dictionary;
-  revealDelay?: number;
 }) {
   const { name, badge, summary, built, role, tags, note, howItWorks } = text;
 
   return (
     <article
-      data-reveal
-      style={{ "--reveal-delay": `${revealDelay}ms` } as React.CSSProperties}
       // Hairline grid: line under every project, and a vertical line between the two columns.
       className="flex h-full flex-col border-b border-hairline py-10 md:py-12 md:odd:border-r md:odd:pr-10 md:even:pl-10 lg:odd:pr-12 lg:even:pl-12"
     >
@@ -33,10 +28,7 @@ export default function ProjectCard({
         url={url}
         badge={
           badge && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-bg/90 px-3 py-1.5 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-accent ring-1 ring-accent/40 backdrop-blur">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-              {badge}
-            </span>
+            <span className="rounded-md bg-bg/90 px-2.5 py-1 text-sm font-semibold text-ink">{badge}</span>
           )
         }
       />
@@ -47,22 +39,20 @@ export default function ProjectCard({
 
         <dl className="mt-6 space-y-4 text-[0.95rem]">
           <div>
-            <dt className="text-xs font-bold uppercase tracking-[0.16em] text-secondary">{t.work.whatIBuilt}</dt>
+            <dt className="font-semibold text-secondary">{t.work.whatIBuilt}</dt>
             <dd className="mt-1 text-ink">{built}</dd>
           </div>
           <div>
-            <dt className="text-xs font-bold uppercase tracking-[0.16em] text-secondary">{t.work.myRole}</dt>
+            <dt className="font-semibold text-secondary">{t.work.myRole}</dt>
             <dd className="mt-1 text-ink">{role}</dd>
           </div>
         </dl>
 
-        <ul className="mt-6 flex flex-wrap gap-2" aria-label={t.a11y.builtWith}>
-          {tags.map((t) => (
-            <Tag key={t}>{t}</Tag>
-          ))}
-        </ul>
+        <p className="mt-6 text-sm text-ink-muted">
+          {t.a11y.builtWith}: {tags.join(", ")}
+        </p>
 
-        {note && <p className="mt-4 text-sm text-ink-muted">{note}</p>}
+        {note && <p className="mt-1 text-sm text-ink-muted">{note}</p>}
 
         {howItWorks && (
           <details className="group mt-6">
