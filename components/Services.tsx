@@ -40,7 +40,7 @@ export default function Services({ t }: { t: Dictionary }) {
           {packages.map((p, i) => (
             <li
               key={p.name}
-              className={`flex flex-col rounded-card p-7 ring-1 ring-hairline sm:p-8 ${
+              className={`flex flex-col rounded-card bg-surface/70 p-7 shadow-soft ring-1 ring-hairline sm:p-8 ${
                 i === packages.length - 1 && packages.length % 2 === 1 ? "md:col-span-2 lg:col-span-1" : ""
               }`}
             >
@@ -76,7 +76,7 @@ export default function Services({ t }: { t: Dictionary }) {
           {extras.map((e) => (
             <li
               key={e.name}
-              className="flex flex-col gap-4 rounded-card p-7 ring-1 ring-hairline sm:flex-row sm:items-start sm:gap-6 sm:p-8 md:flex-col md:gap-4 lg:flex-row lg:gap-6"
+              className="flex flex-col gap-4 rounded-card bg-surface/70 p-7 shadow-soft ring-1 ring-hairline sm:flex-row sm:items-start sm:gap-6 sm:p-8 md:flex-col md:gap-4 lg:flex-row lg:gap-6"
             >
               <div className="shrink-0 sm:w-48 md:w-auto lg:w-44">
                 <h3 className="text-xl leading-tight">{e.name}</h3>

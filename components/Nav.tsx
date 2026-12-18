@@ -23,7 +23,7 @@ function LanguageSwitch({ lang, t, className = "" }: { lang: Locale; t: NavText;
       onClick={(e) => {
         e.currentTarget.href = localePath(other) + window.location.hash;
       }}
-      className={`${item} rounded-full text-ink-muted transition-colors hover:text-primary`}
+      className={`${item} rounded text-ink-muted transition-colors hover:text-primary`}
     >
       {other}
       {/* spoken as "IT – Italiano" / "EN – English", keeping the visible code in the name */}
@@ -128,7 +128,7 @@ export default function Nav({ lang, t }: { lang: Locale; t: NavText }) {
           <button
             ref={toggleRef}
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-ink hover:text-primary lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-ink hover:text-primary lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? t.a11y.closeMenu : t.a11y.openMenu}

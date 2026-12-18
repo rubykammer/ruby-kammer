@@ -32,6 +32,7 @@ export const en = {
     title: "I design and build websites for small businesses.",
     // one line under the wordmark on the brand card
     promise: "Web design and development by Ruby Rachel",
+    draft: "Draft",
     lede: "Tell me about your business and I’ll ask a lot of questions before I design anything. You deal with me from the first call to launch day, and you see the site as it comes together.",
     services: ["UI/UX design", "Landing pages", "Websites", "Web apps"],
     location: ["Bilingual EN / IT", "Working remotely"],

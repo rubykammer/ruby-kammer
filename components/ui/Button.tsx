@@ -4,12 +4,12 @@ type ButtonProps = React.AnchorHTMLAttributes<HTMLAnchorElement> & {
 };
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full font-bold transition-colors duration-200 whitespace-nowrap";
+  "inline-flex items-center justify-center gap-2 rounded-md font-bold transition-colors duration-200 whitespace-nowrap";
 
 const variants = {
-  // Dark text on primary: 6:1 contrast (white would only be 3:1).
+  // White text on the violet primary: 5.7:1 contrast.
   primary:
-    "bg-primary text-bg hover:bg-primary-hover shadow-soft",
+    "bg-primary text-on-primary hover:bg-primary-hover shadow-soft",
   secondary:
     "border border-ink/35 text-ink hover:border-primary hover:text-primary",
 };

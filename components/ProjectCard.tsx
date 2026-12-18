@@ -2,7 +2,7 @@ import BrowserFrame from "@/components/ui/BrowserFrame";
 import type { Dictionary, ProjectText } from "@/content/i18n/en";
 
 const pill =
-  "inline-flex items-center gap-2 rounded-full border border-ink/35 px-4 py-2 text-sm font-bold text-ink transition-colors hover:border-primary hover:text-primary";
+  "inline-flex items-center gap-2 rounded-md border border-ink/35 px-4 py-2 text-sm font-bold text-ink transition-colors hover:border-primary hover:text-primary";
 
 export default function ProjectCard({
   slug,
@@ -28,7 +28,7 @@ export default function ProjectCard({
         url={url}
         badge={
           badge && (
-            <span className="rounded-md bg-bg/90 px-2.5 py-1 text-sm font-semibold text-ink">{badge}</span>
+            <span className="rounded-md bg-surface/95 px-2.5 py-1 text-sm font-semibold text-ink">{badge}</span>
           )
         }
       />

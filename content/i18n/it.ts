@@ -32,6 +32,7 @@ export const it: Dictionary = {
   hero: {
     title: "Progetto e realizzo siti web per piccole imprese.",
     promise: "Web design e sviluppo di Ruby Rachel",
+    draft: "Bozza",
     lede: "Raccontami la tua attività: prima di disegnare qualsiasi cosa ti farò parecchie domande. Dalla prima chiamata al giorno del lancio parli sempre con me, e vedi il sito mentre prende forma.",
     services: ["Design UI/UX", "Landing page", "Siti web", "Web app"],
     location: ["Bilingue IT / EN", "Lavoro da remoto"],
