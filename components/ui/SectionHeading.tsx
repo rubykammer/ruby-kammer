@@ -8,7 +8,7 @@ type SectionHeadingProps = {
 
 /**
  * Small uppercase label + large serif H2 + optional intro, shared by every section.
- * Centred, no box; the label in sky blue and any <em> in iridescent text.
+ * Centred, no box; the label in soft peach and any <em> in iridescent text.
  */
 export default function SectionHeading({ id, label, title, intro, align = "center" }: SectionHeadingProps) {
   const centered = align === "center";

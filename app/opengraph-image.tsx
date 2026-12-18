@@ -5,7 +5,7 @@ export const alt = "Second Take Studio — Websites and web apps, designed and b
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const iridescent = "linear-gradient(100deg, #f0abfc 0%, #c4b5fd 30%, #93c5fd 55%, #f9a8d4 78%, #fde68a 100%)";
+const iridescent = "linear-gradient(100deg, #f0abfc 0%, #c4b5fd 30%, #f9a8d4 55%, #fdba9a 78%, #fde68a 100%)";
 
 // Social preview: the hero's rust brand card, with the wordmark and headline.
 export default async function OpengraphImage() {

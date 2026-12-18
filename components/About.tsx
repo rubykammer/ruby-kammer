@@ -15,7 +15,7 @@ export default function About({ t }: { t: Dictionary }) {
           />
           {/* Brand tile (no photo): the studio monogram on rust with the brand wave */}
           <div
-            className="relative isolate aspect-[4/5] overflow-hidden rounded-card bg-rust shadow-soft"
+            className="relative isolate aspect-[4/5] overflow-hidden rounded-card rust-blend shadow-soft"
             aria-hidden="true"
           >
             <span className="absolute left-7 top-6 font-display text-8xl font-bold lowercase leading-none tracking-[-0.06em] text-white sm:text-9xl">

@@ -9,8 +9,10 @@ const dotted = (items: string[]) => items.join("\u00a0· ");
 export default function Hero({ t }: { t: Dictionary }) {
   return (
     <section aria-labelledby="hero-heading" className="mx-auto max-w-6xl px-5 pb-20 pt-6 sm:px-8 sm:pb-24 sm:pt-10">
-      {/* Brand card: big wordmark on rust, brand wave underneath */}
-      <div className="intro relative isolate flex min-h-[26rem] flex-col overflow-hidden rounded-[2rem] bg-rust px-6 pt-6 sm:min-h-[32rem] sm:px-10 sm:pt-9 lg:min-h-[36rem]">
+      {/* Brand area: big wordmark on a rust glow that melts into the page, brand wave underneath */}
+      <div className="intro relative isolate flex min-h-[26rem] flex-col px-6 pt-6 sm:min-h-[32rem] sm:px-10 sm:pt-9 lg:min-h-[36rem]">
+        {/* the glow bleeds a little past the text column and fades to nothing at every edge */}
+        <div className="rust-blend melt absolute -inset-x-5 -inset-y-6 -z-20 sm:-inset-x-8" aria-hidden="true" />
         <span className="inline-flex w-fit items-center gap-2 rounded-full border border-white/45 bg-black/10 px-3.5 py-1.5 whitespace-nowrap text-[0.6rem] font-bold uppercase tracking-[0.12em] text-white sm:text-xs sm:tracking-[0.16em]">
           <span className="h-2 w-2 shrink-0 rounded-full bg-white" aria-hidden="true" />
           {t.hero.pill}
@@ -36,7 +38,7 @@ export default function Hero({ t }: { t: Dictionary }) {
           {dotted(t.hero.promise)}
         </p>
 
-        <BrandWave className="absolute inset-x-0 bottom-0 -z-10 h-[42%] w-full" />
+        <BrandWave className="fade-sides absolute inset-x-0 bottom-0 -z-10 h-[42%] w-full" />
       </div>
 
       {/* Headline and actions */}

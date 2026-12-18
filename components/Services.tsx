@@ -51,7 +51,7 @@ export default function Services({ t }: { t: Dictionary }) {
               data-reveal
               style={{ "--reveal-delay": `${i * 100}ms` } as React.CSSProperties}
               className={`relative flex flex-col rounded-card p-7 sm:p-8 ${
-                p.popular ? "bg-rust text-white shadow-soft" : "ring-1 ring-hairline"
+                p.popular ? "rust-blend text-white shadow-soft" : "ring-1 ring-hairline"
               }`}
             >
               {p.popular && (

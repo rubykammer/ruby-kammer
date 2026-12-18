@@ -68,7 +68,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0F172A",
+  themeColor: "#1C1114",
 };
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {

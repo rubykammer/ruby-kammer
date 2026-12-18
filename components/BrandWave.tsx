@@ -10,7 +10,7 @@
 // One gentle wave across a wide, short box; every line is this path moved down.
 const wave = "M0 190C220 190 360 80 620 90S980 200 1200 140";
 
-const lines = ["#ffffff", "#c4b5fd", "#93c5fd", "#f9a8d4", "#fde68a"];
+const lines = ["#ffffff", "#c4b5fd", "#f9a8d4", "#fdba9a", "#fde68a"];
 const STEP = 16; // gap between lines, in drawing units
 
 export default function BrandWave({ className = "" }: { className?: string }) {

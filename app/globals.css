@@ -6,19 +6,19 @@
   /* Wide modern display face: wordmark, headings and numerals */
   --font-display: var(--font-unbounded), ui-sans-serif, system-ui, sans-serif;
 
-  --color-bg: #0f172a; /* page background */
-  --color-bg-light: #1e293b; /* top of the background gradient, dark cards */
-  --color-ink: #e2e8f0; /* headings and body text */
-  --color-ink-soft: #94a3b8; /* secondary text */
-  --color-ink-muted: #8391a7; /* muted text (AA on the background) */
-  /* Brand colours: rust, navy, white and the iridescent tones of the brand wave */
-  --color-primary: #c4b5fd; /* lavender: buttons, links, key actions (navy text on it: 11:1) */
+  --color-bg: #1c1114; /* page background: deep warm plum */
+  --color-bg-light: #3a1f22; /* rust-plum glow at the top of the background, dark cards */
+  --color-ink: #f5ebe6; /* headings and body text */
+  --color-ink-soft: #cdb6af; /* secondary text */
+  --color-ink-muted: #a8918b; /* muted text (AA on the background and dark cards) */
+  /* Brand colours: rust, plum, white and the warm iridescent tones of the brand wave (no blue) */
+  --color-primary: #c4b5fd; /* lavender: buttons, links, key actions (dark plum text on it: 11:1) */
   --color-primary-hover: #ddd6fe;
-  --color-secondary: #93c5fd; /* sky blue: small labels, ticks, tags, borders */
+  --color-secondary: #fdba9a; /* soft peach: small labels, ticks, tags, borders */
   --color-accent: #f9a8d4; /* pink: badges and callouts, use sparingly */
-  --color-surface: #f1f5f9; /* light surfaces, browser mock-ups */
-  --color-surface-ink: #0f172a; /* text on light surfaces */
-  --color-hairline: rgb(226 232 240 / 0.12); /* thin dividing rules */
+  --color-surface: #faf3ef; /* light surfaces, browser mock-ups */
+  --color-surface-ink: #1c1114; /* text on light surfaces */
+  --color-hairline: rgb(245 235 230 / 0.12); /* thin dividing rules */
   --color-rust: #9e5446; /* warm brand cards (white text on it: 5.4:1) */
 
   --radius-card: 1.25rem; /* soft, modern corners */
@@ -28,7 +28,7 @@
 /* ---------- Base ---------- */
 :root {
   /* the brand wave's colours, for iridescent text */
-  --iridescent: linear-gradient(100deg, #f0abfc 0%, #c4b5fd 30%, #93c5fd 55%, #f9a8d4 78%, #fde68a 100%);
+  --iridescent: linear-gradient(100deg, #f0abfc 0%, #c4b5fd 30%, #f9a8d4 55%, #fdba9a 78%, #fde68a 100%);
 }
 
 html {
@@ -42,11 +42,10 @@ body {
   min-height: 100vh;
   color: var(--color-ink);
   background-color: var(--color-bg);
-  background-image: radial-gradient(
-    ellipse 120% 80% at 70% 0%,
-    var(--color-bg-light) 0%,
-    var(--color-bg) 60%
-  );
+  /* blended like the rust cards: a rust-plum glow at the top right, a softer rust one low on the left */
+  background-image:
+    radial-gradient(ellipse 120% 80% at 70% 0%, var(--color-bg-light) 0%, transparent 60%),
+    radial-gradient(ellipse 90% 70% at 0% 100%, rgb(158 84 70 / 0.18) 0%, transparent 65%);
   background-attachment: fixed;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -130,6 +129,31 @@ body {
 }
 
 /* Iridescent text, matching the brand wave (all stops are light: AA on the dark background) */
+/* Rust brand cards, blended instead of one flat colour: deeper rust behind the text
+   (top left), warmer glows lower down, and a faint plum and lavender haze where the
+   brand wave sits, so the card melts into the wave's colours. Gradients only. */
+.rust-blend {
+  background-color: var(--color-rust);
+  background-image:
+    radial-gradient(ellipse 70% 60% at 0% 0%, #7c3a31 0%, transparent 70%),
+    radial-gradient(ellipse 60% 55% at 100% 15%, #8a4a5c 0%, transparent 70%),
+    radial-gradient(ellipse 65% 50% at 20% 100%, #ab5a44 0%, transparent 70%),
+    radial-gradient(ellipse 55% 45% at 95% 100%, rgb(196 181 253 / 0.22) 0%, transparent 70%),
+    linear-gradient(160deg, #8f4a3e 0%, #9e5446 50%, #a85a4f 100%);
+}
+
+/* A soft glow with no box edges: solid in the middle, fading out towards every side */
+.melt {
+  -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 45%, transparent 100%);
+}
+
+/* The brand wave fades out at the left and right instead of stopping at a hard edge */
+.fade-sides {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent);
+}
+
 .iri-text {
   background-image: var(--iridescent);
   -webkit-background-clip: text;
