@@ -43,14 +43,17 @@ export default function Services({ t }: { t: Dictionary }) {
           intro={s.intro}
         />
 
-        {/* Main packages: the middle one is highlighted */}
-        <ul className="mt-14 grid gap-6 lg:grid-cols-3 lg:items-stretch">
+        {/* Main packages: the middle one is highlighted. Two across on tablets, with the
+            last one spanning the full row, then three across on desktops. */}
+        <ul className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:items-stretch">
           {packages.map((p, i) => (
             <li
               key={p.name}
               data-reveal
               style={{ "--reveal-delay": `${i * 100}ms` } as React.CSSProperties}
               className={`relative flex flex-col rounded-card p-7 sm:p-8 ${
+                i === packages.length - 1 && packages.length % 2 === 1 ? "md:col-span-2 lg:col-span-1" : ""
+              } ${
                 p.popular ? "rust-blend text-white shadow-soft" : "ring-1 ring-hairline"
               }`}
             >
@@ -91,16 +94,17 @@ export default function Services({ t }: { t: Dictionary }) {
           ))}
         </ul>
 
-        {/* Smaller services */}
+        {/* Smaller services: name beside the text only when the card is wide enough
+            (one card per row on small tablets, two per row on desktops) */}
         <ul className="mt-6 grid gap-6 md:grid-cols-2">
           {extras.map((e, i) => (
             <li
               key={e.name}
               data-reveal
               style={{ "--reveal-delay": `${i * 100}ms` } as React.CSSProperties}
-              className="flex flex-col gap-4 rounded-card p-7 ring-1 ring-hairline sm:flex-row sm:items-start sm:gap-6 sm:p-8"
+              className="flex flex-col gap-4 rounded-card p-7 ring-1 ring-hairline sm:flex-row sm:items-start sm:gap-6 sm:p-8 md:flex-col md:gap-4 lg:flex-row lg:gap-6"
             >
-              <div className="shrink-0 sm:w-48">
+              <div className="shrink-0 sm:w-48 md:w-auto lg:w-44">
                 <h3 className="text-xl leading-tight">{e.name}</h3>
                 {SHOW_PRICES && (
                   <p className="mt-2 flex items-baseline">
@@ -113,7 +117,7 @@ export default function Services({ t }: { t: Dictionary }) {
                   {e.time}
                 </p>
               </div>
-              <p className="text-ink-soft sm:pt-1">{e.text}</p>
+              <p className="text-ink-soft sm:pt-1 md:pt-0 lg:pt-1">{e.text}</p>
             </li>
           ))}
         </ul>
