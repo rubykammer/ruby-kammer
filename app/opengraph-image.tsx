@@ -22,7 +22,7 @@ export default async function OpengraphImage() {
           fontFamily: "Lato",
           color: "#FFFFFF",
           backgroundColor: "#9E5446",
-          // soft iridescent glow, a nod to the glass ribbon
+          // soft iridescent glow, a nod to the brand wave
           backgroundImage:
             "radial-gradient(ellipse 60% 55% at 95% 110%, rgba(196,181,253,0.55) 0%, rgba(249,168,212,0.25) 45%, rgba(158,84,70,0) 75%)",
         }}

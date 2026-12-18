@@ -11,7 +11,7 @@
   --color-ink: #e2e8f0; /* headings and body text */
   --color-ink-soft: #94a3b8; /* secondary text */
   --color-ink-muted: #8391a7; /* muted text (AA on the background) */
-  /* Brand colours: rust, navy, white and the iridescent tones of the glass ribbon */
+  /* Brand colours: rust, navy, white and the iridescent tones of the brand wave */
   --color-primary: #c4b5fd; /* lavender: buttons, links, key actions (navy text on it: 11:1) */
   --color-primary-hover: #ddd6fe;
   --color-secondary: #93c5fd; /* sky blue: small labels, ticks, tags, borders */
@@ -27,7 +27,7 @@
 
 /* ---------- Base ---------- */
 :root {
-  /* the glass ribbon's colours, for iridescent text */
+  /* the brand wave's colours, for iridescent text */
   --iridescent: linear-gradient(100deg, #f0abfc 0%, #c4b5fd 30%, #93c5fd 55%, #f9a8d4 78%, #fde68a 100%);
 }
 
@@ -104,10 +104,10 @@ body {
 /* ---------- Fade-in on scroll (see components/RevealOnScroll.tsx) ---------- */
 .reveal-pending {
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(28px);
   transition:
-    opacity 0.7s ease-out,
-    transform 0.7s ease-out;
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
 .reveal-pending.is-visible {
@@ -116,7 +116,20 @@ body {
 }
 
 
-/* Iridescent text, matching the glass ribbon (all stops are light: AA on the dark background) */
+/* Hero: fades up once on page load, card first, then the headline and buttons.
+   CSS only, so it runs before any JavaScript; reduced motion skips it (see above). */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.intro {
+  animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--intro-delay, 0ms);
+}
+
+/* Iridescent text, matching the brand wave (all stops are light: AA on the dark background) */
 .iri-text {
   background-image: var(--iridescent);
   -webkit-background-clip: text;

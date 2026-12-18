@@ -1,18 +1,24 @@
 import BrowserFrame from "@/components/ui/BrowserFrame";
 import Tag from "@/components/ui/Tag";
-import type { Project } from "@/content/projects";
+import type { Dictionary, ProjectText } from "@/content/i18n/en";
 
 const pill =
   "inline-flex items-center gap-2 rounded-full border border-ink/35 px-4 py-2 text-sm font-bold text-ink transition-colors hover:border-primary hover:text-primary";
 
 export default function ProjectCard({
-  project,
+  slug,
+  url,
+  text,
+  t,
   revealDelay = 0,
 }: {
-  project: Project;
+  slug: string;
+  url: string;
+  text: ProjectText;
+  t: Dictionary;
   revealDelay?: number;
 }) {
-  const { slug, name, url, badge, summary, built, role, tags, note, howItWorks } = project;
+  const { name, badge, summary, built, role, tags, note, howItWorks } = text;
 
   return (
     <article
@@ -23,7 +29,7 @@ export default function ProjectCard({
     >
       <BrowserFrame
         src={`/work/${slug}.png`}
-        alt={`Homepage of ${name}`}
+        alt={t.a11y.homepageOf.replace("{name}", name)}
         url={url}
         badge={
           badge && (
@@ -41,16 +47,16 @@ export default function ProjectCard({
 
         <dl className="mt-6 space-y-4 text-[0.95rem]">
           <div>
-            <dt className="text-xs font-bold uppercase tracking-[0.16em] text-secondary">What I built</dt>
+            <dt className="text-xs font-bold uppercase tracking-[0.16em] text-secondary">{t.work.whatIBuilt}</dt>
             <dd className="mt-1 text-ink">{built}</dd>
           </div>
           <div>
-            <dt className="text-xs font-bold uppercase tracking-[0.16em] text-secondary">My role</dt>
+            <dt className="text-xs font-bold uppercase tracking-[0.16em] text-secondary">{t.work.myRole}</dt>
             <dd className="mt-1 text-ink">{role}</dd>
           </div>
         </dl>
 
-        <ul className="mt-6 flex flex-wrap gap-2" aria-label="Built with">
+        <ul className="mt-6 flex flex-wrap gap-2" aria-label={t.a11y.builtWith}>
           {tags.map((t) => (
             <Tag key={t}>{t}</Tag>
           ))}
@@ -61,7 +67,7 @@ export default function ProjectCard({
         {howItWorks && (
           <details className="group mt-6">
             <summary className={`${pill} w-fit cursor-pointer list-none [&::-webkit-details-marker]:hidden`}>
-              How it works
+              {t.work.howItWorks}
               <svg
                 width="15"
                 height="15"
@@ -86,8 +92,10 @@ export default function ProjectCard({
 
         <div className="mt-auto pt-8">
           <a href={url} target="_blank" rel="noopener noreferrer" className={pill}>
-            Visit site
-            <span className="sr-only">: {name} (opens in a new tab)</span>
+            {t.work.visit}
+            <span className="sr-only">
+              : {name} {t.a11y.newTab}
+            </span>
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M7 17L17 7M9 7h8v8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>

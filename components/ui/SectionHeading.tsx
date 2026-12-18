@@ -13,7 +13,7 @@ type SectionHeadingProps = {
 export default function SectionHeading({ id, label, title, intro, align = "center" }: SectionHeadingProps) {
   const centered = align === "center";
   return (
-    <div className={centered ? "mx-auto max-w-3xl text-center" : "max-w-3xl"} data-reveal>
+    <div className={centered ? "mx-auto max-w-3xl text-center" : "max-w-3xl"} data-reveal-children>
       <p className="text-xs font-bold uppercase tracking-[0.22em] text-secondary">{label}</p>
       <h2 id={id} className="mt-4 text-[2rem] sm:text-5xl">
         {title}

@@ -9,17 +9,13 @@ export const siteUrl =
     : "http://localhost:3000");
 
 export const studioName = "Second Take Studio";
-export const byline = "by Ruby Rachel";
 // Business name used on the site (not the stage name).
 export const founder = "Ruby Rachel";
 
-export const siteTitle = "Second Take Studio — Websites & web apps, designed and built with AI";
-
-export const siteDescription =
-  "Custom websites, landing pages and web apps, designed and built fast with Claude Code. Based in Trentino, working remotely.";
+// The page titles, descriptions and email subject in each language are in content/i18n.
 
 // Contact: change CONTACT_EMAIL here when the studio address is ready.
 export const CONTACT_EMAIL = "ruby.kammer@gmail.com";
-export const CONTACT_SUBJECT = "New project – Second Take Studio";
-export const CONTACT_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(CONTACT_SUBJECT)}`;
+export const contactMailto = (subject: string) =>
+  `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`;
 export const LINKEDIN_URL = "https://www.linkedin.com/in/ruby-kammer";

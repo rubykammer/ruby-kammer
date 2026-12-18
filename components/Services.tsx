@@ -1,73 +1,22 @@
 import SectionHeading from "@/components/ui/SectionHeading";
+import Rich from "@/components/ui/Rich";
+import type { Dictionary } from "@/content/i18n/en";
 
-// All package text and prices live here: edit freely.
+// The package text is in content/i18n/en.ts and it.ts (services). Prices live here.
 
 // Prices are hidden for now. Set to true to show them again
 // (prices, "from", "/month" and the VAT / extras line underneath).
 const SHOW_PRICES = false;
 
-type Package = {
-  name: string;
-  price: string;
-  from?: boolean; // shows a small "from" before the price
-  time: string;
-  includes: string[];
-  popular?: boolean;
-};
-
-const packages: Package[] = [
-  {
-    name: "Landing Page",
-    price: "€950",
-    time: "1–2 weeks",
-    includes: [
-      "One page, designed and built",
-      "Mobile-first and fast",
-      "Contact or booking button",
-      "Basic SEO",
-    ],
-  },
-  {
-    name: "Website",
-    price: "€2,400",
-    time: "3–4 weeks",
-    popular: true,
-    includes: [
-      "5–7 pages",
-      "Custom UI design, from wireframes to final",
-      "Italian / English option",
-      "SEO and Google Analytics",
-    ],
-  },
-  {
-    name: "Web App",
-    price: "€4,500",
-    from: true,
-    time: "4–8 weeks",
-    includes: [
-      "Logins and accounts",
-      "Database and admin area",
-      "Payments (Stripe)",
-      "AI features and chat",
-    ],
-  },
+// Same order as services.packages in the language files; the middle one is highlighted.
+const packagePrices: { price: string; from?: boolean; popular?: boolean }[] = [
+  { price: "€950" },
+  { price: "€2,400", popular: true },
+  { price: "€4,500", from: true },
 ];
 
-const extras: { name: string; price: string; unit?: string; time: string; text: string }[] = [
-  {
-    name: "UX Redesign",
-    price: "€1,200",
-    time: "2 weeks",
-    text: "A review of your current site, then a redesign of the key pages so visitors find what they need.",
-  },
-  {
-    name: "Care plan",
-    price: "€90",
-    unit: "/month",
-    time: "Ongoing",
-    text: "Hosting, updates, security and 1 hour of small edits each month.",
-  },
-];
+// Same order as services.extras in the language files.
+const extraPrices: { price: string; monthly?: boolean }[] = [{ price: "€1,200" }, { price: "€90", monthly: true }];
 
 const label = "text-xs font-bold uppercase tracking-[0.16em]";
 
@@ -79,19 +28,19 @@ function Check({ className = "" }: { className?: string }) {
   );
 }
 
-export default function Services() {
+export default function Services({ t }: { t: Dictionary }) {
+  const s = t.services;
+  const packages = s.packages.map((p, i) => ({ ...p, ...packagePrices[i] }));
+  const extras = s.extras.map((e, i) => ({ ...e, ...extraPrices[i] }));
+
   return (
     <section id="services" aria-labelledby="services-heading" className="mx-auto max-w-6xl px-5 sm:px-8">
       <div className="border-t border-hairline py-20 sm:py-28">
         <SectionHeading
           id="services-heading"
-          label={SHOW_PRICES ? "Services & prices" : "Services"}
-          title={
-            <>
-              What I can <em>build for you.</em>
-            </>
-          }
-          intro="Every project starts with a free call and a written quote, so you know exactly what you’re getting, and when, before anything begins."
+          label={SHOW_PRICES ? s.labelWithPrices : s.label}
+          title={<Rich text={s.title} />}
+          intro={s.intro}
         />
 
         {/* Main packages: the middle one is highlighted */}
@@ -108,7 +57,7 @@ export default function Services() {
               {p.popular && (
                 <span className="absolute -top-3 left-7 inline-flex items-center gap-1.5 rounded-full bg-bg px-3 py-1 text-[0.7rem] font-bold uppercase tracking-[0.12em] text-accent ring-1 ring-accent/50 sm:left-8">
                   <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-                  Most popular
+                  {s.popular}
                 </span>
               )}
 
@@ -116,12 +65,12 @@ export default function Services() {
 
               {SHOW_PRICES && (
                 <p className="mt-3 flex items-baseline gap-2">
-                  {p.from && <span className="text-sm text-ink-soft">from</span>}
+                  {p.from && <span className="text-sm text-ink-soft">{s.from}</span>}
                   <span className="font-display text-5xl font-semibold leading-none">{p.price}</span>
                 </p>
               )}
               <p className={`mt-3 ${label} ${p.popular ? "text-white" : "text-secondary"}`}>
-                <span className="sr-only">Time: </span>
+                <span className="sr-only">{t.a11y.time} </span>
                 {p.time}
               </p>
 
@@ -129,7 +78,7 @@ export default function Services() {
                 className={`mt-6 space-y-2.5 border-t pt-6 ${
                   p.popular ? "border-white/25 text-white" : "border-hairline text-ink-soft"
                 }`}
-                aria-label={`${p.name} includes`}
+                aria-label={t.a11y.includes.replace("{name}", p.name)}
               >
                 {p.includes.map((item) => (
                   <li key={item} className="flex gap-3">
@@ -156,11 +105,11 @@ export default function Services() {
                 {SHOW_PRICES && (
                   <p className="mt-2 flex items-baseline">
                     <span className="font-display text-3xl font-semibold leading-none text-ink">{e.price}</span>
-                    {e.unit && <span className="text-sm text-ink-soft">{e.unit}</span>}
+                    {e.monthly && <span className="text-sm text-ink-soft">{s.perMonth}</span>}
                   </p>
                 )}
                 <p className={`mt-2 ${label} text-secondary`}>
-                  <span className="sr-only">Time: </span>
+                  <span className="sr-only">{t.a11y.time} </span>
                   {e.time}
                 </p>
               </div>
@@ -171,11 +120,13 @@ export default function Services() {
 
         {SHOW_PRICES && (
         <p className="mx-auto mt-10 max-w-3xl text-balance text-center text-sm text-ink-muted">
-          Prices in euro, VAT not applicable (Italian flat-rate regime). Extras:{" "}
-          <span className="whitespace-nowrap">extra language €350</span>&nbsp;·{" "}
-          <span className="whitespace-nowrap">extra page €250</span>&nbsp;·{" "}
-          <span className="whitespace-nowrap">copywriting €80/page</span>&nbsp;·{" "}
-          <span className="whitespace-nowrap">extra work €45/hour</span>.
+          {s.priceNote}{" "}
+          {s.priceExtras.map((x, i) => (
+            <span key={x}>
+              <span className="whitespace-nowrap">{x}</span>
+              {i < s.priceExtras.length - 1 ? <>&nbsp;· </> : "."}
+            </span>
+          ))}
         </p>
         )}
       </div>
